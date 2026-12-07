@@ -68,3 +68,24 @@ python main.py
 - [x] Setup steps are documented in `README.md`, `requirements.txt` is included, and `.env` is in `.gitignore` with `.env.example` provided
 - [x] No API keys or private contact details (phone numbers, emails, personal data) are committed
 - [x] Can be demonstrated working in about five minutes using local CSV datasets before December 24
+
+## Plan
+
+| Milestone | Goal | Owner |
+| --- | --- | --- |
+| 1 | Merge `PROPOSAL.md` into `main` by Dec 8 and submit via email | Zainab-Iman (153) & Everyone |
+| 2 | Build Perceive module (validated CLI inputs, allergies/cheat cap + `foods.csv` and `exercises.csv`) | Hajra-Asif (026) |
+| 3 | Build Decide module (under-45 kg check, BMR/TDEE, allergy/diet/budget rules, serving scaling, cheat-day cap, 7-day schedule) | Abdul-Rehman (132) |
+| 4 | Build Act module (`my_fitplan.md`, caring wellness message, terminal summary/scaled grocery list, `.env.example`) | Zainab-Iman (153) |
+| 5 | Complete `README.md`, `requirements.txt`, fresh clone test, and 5-minute demo before Dec 24 | Everyone |
+
+## Risks
+
+| What could go wrong | What we will do about it |
+| --- | --- |
+| Unsafe weight-loss request from an underweight user (below 45 kg) | Block weight-loss plan generation and display a supportive health message with best wishes |
+| Allergens, diet, budget, variety, or equipment rules leave too few options | Strictly block allergens/safety violations and relax only minor non-safety limits via fallback |
+| Invalid CLI inputs or unrealistic serving totals break the plan | Validate user inputs on entry and cap/scale food servings within realistic daily ranges |
+| Cheat day exceeds allowed calories or overuses one item | Enforce the user's cheat-day calorie limit and penalize repeated food items during scheduling |
+| API key leaks or no internet connection during the class demo | Store keys in `.env` (listed in `.gitignore`), provide `.env.example`, and keep full offline functionality |
+| Scope creep or merge conflicts delay completion before Dec 24 | Keep the core offline planner scoped tightly, follow sequential PR merges (`026` -> `132` -> `153`), and pull `origin/main` before editing |
