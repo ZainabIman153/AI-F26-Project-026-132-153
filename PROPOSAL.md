@@ -41,3 +41,45 @@ flowchart TD
     K --> L["Print summary and grocery list"]
     L --> M(["Done"])
 ```
+
+## Tools and Libraries
+
+| Need | What we will use |
+|---|---|
+| CLI prompts and CSV handling | Python standard library (csv, argparse/input), pandas, numpy |
+| Nutrition and scheduling logic | Python functions, pandas, numpy (Mifflin-St Jeor BMR/TDEE & scoring) |
+| Optional coaching tips | Optional LLM via OpenRouter (requests, python-dotenv) with offline rule-based fallback |
+| Output and local data | Markdown file (my_fitplan.md), terminal summary/grocery list, foods.csv, exercises.csv |
+
+**How to run it:**
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+## Constraints Check
+
+- [x] Runs from a Python script on a local computer
+- [x] Does not use n8n, Zapier, GitHub Actions, or a hosting service
+- [x] Setup steps will be in README.md, requirements.txt is included, and .env is in .gitignore with .env.example provided
+- [x] No API keys or private contact details (phone numbers, emails, personal data) are committed
+- [x] Can be shown working in about five minutes using local sample CSV data
+
+## Plan
+
+| Milestone | Goal | Owner |
+|---|---|---|
+| 1 | Merge PROPOSAL.md into main by Dec 8 and submit via email | Zainab-Iman (153) & Everyone |
+| 2 | Build Perceive module (CLI inputs + foods.csv and exercises.csv) | Hajra-Asif (026) |
+| 3 | Build Decide module (BMR/TDEE, filtering, fallback, 7-day schedule) | Abdul-Rehman (132) |
+| 4 | Build Act module (my_fitplan.md, terminal summary/grocery list, .env.example) | Zainab-Iman (153) |
+| 5 | README.md, requirements.txt, fresh clone test, and 5-minute class demo by Dec 24 | Everyone |
+
+## Risks
+
+| What could go wrong | What we will do about it |
+|---|---|
+| Too many diet or equipment restrictions leave few matches | Relax minor constraints as a rule-based fallback while keeping calorie targets intact |
+| API key leaks or no internet during class demo | Keep secrets in .env (gitignored), provide .env.example, and ensure full offline rule-based operation |
+| Late merges or conflicts in PROPOSAL.md | Follow strict sequential PR order (026 -> 132 -> 153) and pull origin/main before editing |
