@@ -1,0 +1,9 @@
+﻿food_id,name,category,serving_size,calories,protein_g,carbs_g,fat_g,cost_tier,is_vegetarian,contains_meat,allergens
+F01,Boiled Egg,protein,1 large egg,78,6.3,0.6,5.3,low,true,false,egg
+F02,Lentils (Daal Masoor),protein,1 cup cooked,230,17.9,39.9,0.8,low,true,false,none
+F03,Chicken Breast,protein,100g cooked,165,31.0,0.0,3.6,medium,false,true,none
+F04,Steamed Rice,grain,1 cup cooked,205,4.3,44.5,0.4,low,true,false,none
+F05,Rolled Oats,grain,0.5 cup dry,150,5.0,27.0,3.0,low,true,false,gluten
+F06,Mixed Seasonal Vegetables,vegetable,1 cup cooked,85,3.5,16.5,1.0,low,true,false,none
+F07,Banana,fruit,1 medium,105,1.3,27.0,0.4,low,true,false,none
+F08,Peanut Butter,fat_protein,1 tbsp,94,4.0,3.5,8.0,medium,true,false,peanut

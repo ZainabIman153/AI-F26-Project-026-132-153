@@ -1,0 +1,6 @@
+﻿exercise_id,name,muscle_group,equipment,difficulty,calories_per_30min
+E01,Brisk Walking,cardio,none,beginner,140
+E02,Bodyweight Squats,legs,none,beginner,160
+E03,Push-Ups (or Knee Push-Ups),chest_arms,none,beginner,150
+E04,Dumbbell Rows,back_arms,dumbbells,beginner,180
+E05,Core Plank Circuit,core,mat,beginner,120
