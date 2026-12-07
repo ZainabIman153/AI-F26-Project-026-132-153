@@ -60,3 +60,11 @@ flowchart TD
 pip install -r requirements.txt
 python main.py
 ```
+
+## Constraints Check
+
+- [x] Runs from a Python script on a local computer
+- [x] Does not use n8n, Zapier, GitHub Actions, or a hosting service
+- [x] Setup steps are documented in `README.md`, `requirements.txt` is included, and `.env` is in `.gitignore` with `.env.example` provided
+- [x] No API keys or private contact details (phone numbers, emails, personal data) are committed
+- [x] Can be demonstrated working in about five minutes using local CSV datasets before December 24
