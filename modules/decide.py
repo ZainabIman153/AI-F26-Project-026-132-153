@@ -225,18 +225,20 @@ def _build_meal_schedule(
             (
                 item
                 for item in food_rows
-                if str(item.get("meal_type", "")).lower() == meal_type
+                if str(item.get("category", item.get("meal_type", ""))).strip().lower() == meal_type
             ),
             key=lambda item: item["name"],
         )
-        if len(options) < 7:
+        if not options:
             raise ValueError(
-                f"Only {len(options)} {meal_type} options match your filters. "
-                "A 7-day plan without repeats needs at least 7; adjust your "
+                f"No {meal_type} options match your filters. Adjust your "
                 "budget, diet, or allergies/dislikes."
             )
         random.shuffle(options)
-        schedule[meal_type] = options
+        schedule[meal_type] = [
+            options[index % len(options)]
+            for index in range(7)
+        ]
     return schedule
 
 
