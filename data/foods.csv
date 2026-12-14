@@ -1,4 +1,5 @@
 ﻿food_id,name,category,serving_size,calories,protein_g,carbs_g,fat_g,cost_tier,is_vegetarian,contains_meat,allergens
+<<<<<<< HEAD
 F01,Boiled Egg,protein,1 large egg,78,6.3,0.6,5.3,low,true,false,egg
 F02,Lentils (Daal Masoor),protein,1 cup cooked,230,17.9,39.9,0.8,low,true,false,none
 F03,Chicken Breast,protein,100g cooked,165,31.0,0.0,3.6,medium,false,true,none
@@ -7,3 +8,41 @@ F05,Rolled Oats,grain,0.5 cup dry,150,5.0,27.0,3.0,low,true,false,gluten
 F06,Mixed Seasonal Vegetables,vegetable,1 cup cooked,85,3.5,16.5,1.0,low,true,false,none
 F07,Banana,fruit,1 medium,105,1.3,27.0,0.4,low,true,false,none
 F08,Peanut Butter,fat_protein,1 tbsp,94,4.0,3.5,8.0,medium,true,false,peanut
+=======
+F01,Oatmeal with Banana & Chia,breakfast,1 bowl (250g),310,10,54,6,low,true,false,none
+F02,Boiled Eggs & Whole Wheat Toast,breakfast,2 eggs + 2 slices,320,18,30,13,low,true,false,egg;gluten
+F03,Greek Yogurt Parfait with Berries,breakfast,1 cup (220g),260,17,32,5,medium,true,false,dairy
+F04,Besan Chilla (Savory Chickpea Crepe),breakfast,2 medium chillas,290,14,38,9,low,true,false,none
+F05,Vegetable Poha with Peas,breakfast,1 plate (220g),275,7,48,6,low,true,false,none
+F06,Paneer Bhurji & Multigrain Roti,breakfast,150g + 1 roti,360,20,32,16,medium,true,false,dairy;gluten
+F07,Fruit & Seed Smoothie Bowl,breakfast,1 bowl (300g),300,9,50,7,low,true,false,none
+F08,Moong Dal Cheela with Mint Chutney,breakfast,2 crepes,285,15,40,6,low,true,false,none
+F09,Avocado & Tomato Toast,breakfast,2 slices,330,9,34,17,high,true,false,gluten
+F10,Vegetable Upma with Curry Leaves,breakfast,1 bowl (230g),270,8,45,6,low,true,false,none
+F11,Dal Tadka with Brown Rice,lunch,1 bowl + 1 cup,430,17,68,9,low,true,false,none
+F12,Chickpea & Cucumber Salad Bowl,lunch,1 large bowl,390,15,52,12,low,true,false,none
+F13,Grilled Chicken Breast & Quinoa,lunch,150g + 1 cup,460,38,42,12,medium,false,true,none
+F14,Rajma Masala with Jeera Rice,lunch,1 bowl + 1 cup,450,16,74,8,low,true,false,none
+F15,Paneer Tikka Wrap,lunch,1 whole wheat wrap,470,22,46,20,medium,true,false,dairy;gluten
+F16,Mixed Vegetable Pulao & Raita,lunch,1.5 cups + 1/2 cup,420,12,66,11,low,true,false,dairy
+F17,Lentil Soup with Whole Grain Bread,lunch,1.5 bowls + 1 slice,380,18,58,6,low,true,false,gluten
+F18,Tofu & Broccoli Stir Fry with Rice,lunch,200g + 1 cup,440,21,54,14,medium,false,true,soy
+F19,Salmon Bowl with Sweet Potato,lunch,150g + 1 cup,510,34,44,21,high,false,true,fish
+F20,Black Bean & Corn Burrito Bowl,lunch,1 bowl,435,17,65,10,low,true,false,none
+F21,Palak Paneer with 2 Whole Wheat Rotis,dinner,1 bowl + 2 rotis,440,20,48,18,low,true,false,dairy;gluten
+F22,Grilled Fish & Roasted Veggies,dinner,160g + 1.5 cups,390,34,22,16,high,false,true,fish
+F23,Mixed Dal & Mixed Sabzi with Roti,dinner,1 bowl + 2 rotis,420,16,64,9,low,true,false,gluten
+F24,Chicken Karahi (Light Oil) & Roti,dinner,150g + 2 rotis,480,35,44,17,medium,false,true,gluten
+F25,Soya Chunks Curry with Steamed Rice,dinner,1 bowl + 1 cup,430,26,60,8,low,true,false,soy
+F26,Stuffed Bell Peppers with Quinoa & Beans,dinner,2 peppers,380,15,58,9,medium,true,false,none
+F27,Vegetable Khichdi with Curd,dinner,1.5 bowls + 1/2 cup,400,14,64,8,low,true,false,dairy
+F28,Tofu & Vegetable Curry with Roti,dinner,1 bowl + 2 rotis,415,21,52,13,low,true,false,soy;gluten
+F29,Roasted Makhana (Fox Nuts),snack,1 cup (35g),130,4,24,1,low,true,false,none
+F30,Apple Slices with Sunflower Seed Butter,snack,1 apple + 1 tbsp,185,4,28,8,low,true,false,none
+F31,Roasted Chana (Chickpeas),snack,1/2 cup (50g),180,10,30,3,low,true,false,none
+F32,Cucumber & Carrot Sticks with Hummus,snack,1 cup + 3 tbsp,165,6,20,7,low,true,false,sesame
+F33,Seasonal Fruit Chaat,snack,1 bowl (180g),140,2,34,1,low,true,false,none
+F34,Plain Greek Yogurt with Cinnamon,snack,150g,130,14,8,4,medium,true,false,dairy
+F35,Boiled Corn Cup with Lemon,snack,1 cup (150g),155,5,32,2,low,true,false,none
+F36,Almonds & Walnuts Mix,snack,25g handful,165,5,5,15,high,true,false,tree_nuts
+>>>>>>> zainab-153
