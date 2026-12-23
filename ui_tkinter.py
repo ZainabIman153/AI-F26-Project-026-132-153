@@ -1,6 +1,11 @@
 import math
 import sqlite3
+import threading
 import tkinter as tk
+try:
+    from modules.chatbot import FitPlanChatbot
+except Exception:
+    FitPlanChatbot = None
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
@@ -668,6 +673,160 @@ class LoginScreen:
         FitPlanApp(self.root, account=account, account_store=self.account_store)
 
 
+class ChatbotWindow(tk.Toplevel):
+    """Multilingual FitPlan AI Coach chat window."""
+
+    def __init__(self, master, user_name: str, decision_context: dict | None = None):
+        super().__init__(master)
+        self.title("FitPlan AI Coach")
+        self.geometry("600x620")
+        self.minsize(460, 440)
+        self.configure(bg=COLORS["background"])
+        self.bot = FitPlanChatbot(decision_context=decision_context) if FitPlanChatbot else None
+        self._busy = False
+
+        header = tk.Frame(self, bg=COLORS["primary"], height=54, padx=16)
+        header.pack(side="top", fill="x")
+        header.pack_propagate(False)
+
+        tk.Label(
+            header,
+            text="FITPLAN AI COACH",
+            font=("Segoe UI", 12, "bold"),
+            fg="#FFFFFF",
+            bg=COLORS["primary"],
+        ).pack(side="left", pady=13)
+
+        model_name = getattr(self.bot, "model", "OpenRouter") if self.bot else "Unavailable"
+        tk.Label(
+            header,
+            text=model_name,
+            font=("Segoe UI", 8, "bold"),
+            fg=COLORS["gold"],
+            bg=COLORS["primary"],
+        ).pack(side="right", pady=16)
+
+        bottom = tk.Frame(
+            self,
+            bg=COLORS["surface"],
+            padx=12,
+            pady=10,
+            highlightbackground=COLORS["border"],
+            highlightthickness=1,
+        )
+        bottom.pack(side="bottom", fill="x", padx=12, pady=(4, 12))
+
+        self.send_btn = tk.Button(
+            bottom,
+            text="Send ->",
+            font=("Segoe UI", 10, "bold"),
+            bg=COLORS["primary"],
+            fg="#FFFFFF",
+            activebackground=COLORS["primary_dark"],
+            activeforeground="#FFFFFF",
+            relief="flat",
+            cursor="hand2",
+            padx=16,
+            pady=6,
+            command=self._send,
+        )
+        self.send_btn.pack(side="right")
+
+        self.entry = tk.Entry(
+            bottom,
+            font=("Segoe UI", 11),
+            bg="#FFFFFF",
+            fg=COLORS["text"],
+            relief="solid",
+            bd=1,
+        )
+        self.entry.pack(side="left", fill="x", expand=True, ipady=6, padx=(0, 10))
+        self.entry.bind("<Return>", self._on_enter)
+
+        log_wrap = tk.Frame(
+            self,
+            bg=COLORS["surface"],
+            highlightbackground=COLORS["border"],
+            highlightthickness=1,
+        )
+        log_wrap.pack(side="top", fill="both", expand=True, padx=12, pady=(10, 4))
+
+        sb = tk.Scrollbar(log_wrap, orient="vertical")
+        self.log = tk.Text(
+            log_wrap,
+            font=("Segoe UI", 10),
+            bg=COLORS["surface"],
+            fg=COLORS["text"],
+            wrap="word",
+            padx=12,
+            pady=10,
+            relief="flat",
+            state="disabled",
+            yscrollcommand=sb.set,
+        )
+        sb.configure(command=self.log.yview)
+        sb.pack(side="right", fill="y")
+        self.log.pack(side="left", fill="both", expand=True)
+
+        self.log.tag_configure("u_hdr", foreground=COLORS["primary"], font=("Segoe UI", 9, "bold"))
+        self.log.tag_configure("u_txt", foreground=COLORS["text"], font=("Segoe UI", 10), lmargin1=10, lmargin2=10, spacing3=8)
+        self.log.tag_configure("b_hdr", foreground=COLORS["primary_dark"], font=("Segoe UI", 9, "bold"))
+        self.log.tag_configure("b_txt", foreground=COLORS["text"], font=("Segoe UI", 10), lmargin1=10, lmargin2=10, spacing3=10)
+
+        self._append("AI Coach", f"Assalam-o-Alaikum {user_name}! Ask me in Urdu, Roman Urdu, or English.", is_user=False)
+        self.entry.focus_set()
+
+    def _on_enter(self, _e=None):
+        self._send()
+        return "break"
+
+    def _append(self, who: str, msg: str, is_user: bool):
+        if not self.winfo_exists():
+            return
+        self.log.configure(state="normal")
+        self.log.insert("end", f"{who}\n", "u_hdr" if is_user else "b_hdr")
+        self.log.insert("end", f"{msg}\n\n", "u_txt" if is_user else "b_txt")
+        self.log.configure(state="disabled")
+        self.log.see("end")
+
+    def _send(self):
+        if self._busy:
+            return
+        q = self.entry.get().strip()
+        if not q:
+            self.entry.focus_set()
+            return
+
+        self.entry.delete(0, "end")
+        self._append("You", q, is_user=True)
+        self._busy = True
+        self.send_btn.configure(state="disabled", text="Sending...")
+
+        def run_bot():
+            try:
+                reply = self.bot.ask(q) if self.bot else "Chatbot module not loaded."
+            except Exception as err:
+                reply = f"Error: {err}"
+            try:
+                root_win = self.winfo_toplevel()
+                if root_win.winfo_exists():
+                    root_win.after(0, lambda r=reply: self._finish(r))
+            except Exception:
+                pass
+
+        threading.Thread(target=run_bot, daemon=True).start()
+
+    def _finish(self, reply: str):
+        try:
+            if self.winfo_exists():
+                self._append("AI Coach", reply, is_user=False)
+        finally:
+            self._busy = False
+            if self.winfo_exists() and self.send_btn.winfo_exists():
+                self.send_btn.configure(state="normal", text="Send ->")
+                self.entry.focus_set()
+
+
 class FitPlanApp:
     """Multi-screen wizard with structured card-based UI and PDF generation."""
 
@@ -690,6 +849,22 @@ class FitPlanApp:
 
         self._configure_ttk_styles()
         self.show_profile_screen()
+        if not getattr(self, "_chat_btn_added", False):
+            self._chat_btn_added = True
+            _chat_bar = tk.Frame(self.root if hasattr(self, "root") else self, bg=COLORS["background"])
+            _chat_bar.pack(side="bottom", fill="x", padx=20, pady=(0, 8))
+            tk.Button(
+                _chat_bar,
+                text="AI Coach Chat",
+                font=("Segoe UI", 9, "bold"),
+                bg=COLORS["gold"],
+                fg=COLORS["primary"],
+                relief="flat",
+                cursor="hand2",
+                padx=14,
+                pady=5,
+                command=self._open_chatbot,
+            ).pack(side="right")
 
     def _configure_ttk_styles(self):
         style = ttk.Style()
@@ -776,6 +951,13 @@ class FitPlanApp:
             pady=5,
             command=self._logout,
         ).pack(side="left", pady=16)
+
+    def _open_chatbot(self):
+        ctx = getattr(self, "last_decision", None)
+        acc = getattr(self, "account", None)
+        uname = str(acc.get("username")) if isinstance(acc, dict) and acc.get("username") else str(getattr(self, "user_name", "User"))
+        parent = self.root if hasattr(self, "root") else self.winfo_toplevel()
+        ChatbotWindow(parent, user_name=uname, decision_context=ctx)
 
     def _logout(self):
         self._clear_root()
