@@ -2,3 +2,7 @@
 *.bak
 
 .env
+__pycache__/
+*.py[cod]
+*.bak
+.env
